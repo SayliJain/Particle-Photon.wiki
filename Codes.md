@@ -74,9 +74,9 @@ int ledToggle(String command) {
 
 ## HTML Script
 
+```
 <script>
 
-```
 		document.getElementById('D1-on').addEventListener('click', function() {
 				var ip1 = document.getElementById('ip1').value;
 				var settings = {
