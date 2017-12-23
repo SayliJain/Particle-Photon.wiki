@@ -7,7 +7,6 @@ int analogvalue;
 void setup() {
 pinMode(led,OUTPUT); 
 pinMode(photoresistor,INPUT);
-digitalWrite(power,HIGH);
 Particle.variable("analogvalue", &analogvalue, INT);
 Particle.function("led",ledToggle);
 }
