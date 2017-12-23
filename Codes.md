@@ -164,7 +164,7 @@ document.getElementById("p1").style.background = "rgb(" +outputX+ ", "+outputX+ 
 	 <div class="w3-panel w3-card" id="p1">
 		<p>1111</p>
 		<form action="" method="get">
-			  <input type="text" id="ip1" class="ip1" placeholder="Photon ID" value="<replace yo>"></input><br><p></p>
+  <input type="text" id="ip1" class="ip1" placeholder="Photon ID" value="<replace your device ID>"></input><br><p></p>
               <button type="button" id="D1-on" class="button button1" >ON</button>
 			  <button type="button" id="D1-off" class="button button3" >OFF</button>
 			  <p>
