@@ -77,71 +77,71 @@ int ledToggle(String command) {
 ```
 <script>
 
-		document.getElementById('D1-on').addEventListener('click', function() {
-				var ip1 = document.getElementById('ip1').value;
-				var settings = {
-					"async": true,
-					"crossDomain": true,
-					"url": "https://api.particle.io/v1/devices/" + ip1 + "/led?access_token=<Replace this with your access token>",
-					"method": "POST",
-					"headers": {
-						"content-type": "application/x-www-form-urlencoded"
-					},
-					"data": {
-						"args": "on"
-					}
-				}
+document.getElementById('D1-on').addEventListener('click', function() {
+var ip1 = document.getElementById('ip1').value;
+var settings = {
+"async": true,
+"crossDomain": true,
+"url": "https://api.particle.io/v1/devices/" + ip1 + "/led?access_token=<Replace this with your access token>",
+"method": "POST",
+"headers": {
+"content-type": "application/x-www-form-urlencoded"
+},
+"data": {
+"args": "on"
+}
+}
 
-				$.ajax(settings).done(function (response) {
-					console.log(response);
-				});
-		});
+$.ajax(settings).done(function (response) {
+console.log(response);
+});
+});
 
-		document.getElementById('D1-off').addEventListener('click', function() {
-				var ip1 = document.getElementById('ip1').value;
-				var settings = {
-					"async": true,
-					"crossDomain": true,
-					"url": "https://api.particle.io/v1/devices/" + ip1 + "/led?access_token=<Replace this with your access token>",
-					"method": "POST",
-					"headers": {
-						"content-type": "application/x-www-form-urlencoded"
-					},
-					"data": {
-						"args": "off"
-					}
-				}
+document.getElementById('D1-off').addEventListener('click', function() {
+var ip1 = document.getElementById('ip1').value;
+var settings = {
+"async": true,
+"crossDomain": true,
+"url": "https://api.particle.io/v1/devices/" + ip1 + "/led?access_token=<Replace this with your access token>",
+"method": "POST",
+"headers": {
+"content-type": "application/x-www-form-urlencoded"
+},
+"data": {
+"args": "off"
+}
+}
 
-				$.ajax(settings).done(function (response) {
-					console.log(response);
-				});
-		});
+$.ajax(settings).done(function (response) {
+console.log(response);
+});
+});
 
-		document.getElementById('ana1').addEventListener('click', function() {
-				var ip1 = document.getElementById('ip1').value;
-				var settings = {
-					"async": true,
-					"crossDomain": true,
-					"url": "https://api.particle.io/v1/devices/" + ip1 + "/analogvalue/?access_token=<Replace this with your access token>",
-					"method": "GET",
-					"headers": {}
-				}
+document.getElementById('ana1').addEventListener('click', function() {
+var ip1 = document.getElementById('ip1').value;
+var settings = {
+"async": true,
+"crossDomain": true,
+"url": "https://api.particle.io/v1/devices/" + ip1 + "/analogvalue/?access_token=<Replace this with your access token>",
+"method": "GET",
+"headers": {}
+}
 
-				$.ajax(settings).done(function (response) {
-					var inputY = response.result;
-					var xMax = 255;
-					var xMin = 0;
-					var yMax = 4095;
-					var yMin = 0;
-					var percent = (inputY - yMin) / (yMax - yMin);
-					var outputX = parseInt(percent * (xMax - xMin) + xMin);
-					
-					document.getElementById("av1").innerHTML = outputX;
-					document.getElementById("p1").style.background = "rgb(" +outputX+ ", "+outputX+ ", "+ outputX+")";
-					//console.log(response.result);
-				});
+$.ajax(settings).done(function (response) {
+var inputY = response.result;
+var xMax = 255;
+var xMin = 0;
+var yMax = 4095;
+var yMin = 0;
+var percent = (inputY - yMin) / (yMax - yMin);
+var outputX = parseInt(percent * (xMax - xMin) + xMin);
+
+document.getElementById("av1").innerHTML = outputX;
+document.getElementById("p1").style.background = "rgb(" +outputX+ ", "+outputX+ ", "+ outputX+")";
+//console.log(response.result);
+});
 				
-		});
+});
 </script>
 
 ```
