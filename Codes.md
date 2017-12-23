@@ -2,7 +2,6 @@
 ```
 int led = D0;
 int photoresistor = A0;
-int power = A5;
 int analogvalue;
 
 void setup() {
