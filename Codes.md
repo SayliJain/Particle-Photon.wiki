@@ -1,40 +1,41 @@
 ##Particle Photon code
+```
+int led = D0;
+int photoresistor = A0;
+int power = A5;
+int analogvalue;
 
-``int led = D0;``
-``int photoresistor = A0;``
-``int power = A5;``
-``int analogvalue;``
+void setup() {
+pinMode(led,OUTPUT); 
+pinMode(photoresistor,INPUT);
+pinMode(power,OUTPUT);
+digitalWrite(power,HIGH);
+Particle.variable("analogvalue", &analogvalue, INT);
+Particle.function("led",ledToggle);
+}
 
-``void setup() {``
-``pinMode(led,OUTPUT); ``
-``pinMode(photoresistor,INPUT);``
-``pinMode(power,OUTPUT);``
-``digitalWrite(power,HIGH);``
-``Particle.variable("analogvalue", &analogvalue, INT);``
-``Particle.function("led",ledToggle);``
-``}``
+void loop() {
+analogvalue = analogRead(photoresistor);
+    delay(1000);
+}
 
-``void loop() {``
-``analogvalue = analogRead(photoresistor);``
-    ``delay(1000);``
-``}``
+int ledToggle(String command) {
 
-``int ledToggle(String command) {``
+    if (command=="on") {
+        digitalWrite(led,LOW);
+        return 1;
+    }
+    else if (command=="off") {
+        digitalWrite(led,HIGH);
+        return 0;
+    }
+    else {
+        return -1;
+    }
 
-    ``if (command=="on") {``
-        ``digitalWrite(led,LOW);``
-        ``return 1;``
-    ``}``
-    ``else if (command=="off") {``
-        ``digitalWrite(led,HIGH);``
-        ``return 0;``
-    ``}``
-    ``else {``
-        ``return -1;``
-    ``}``
-
-``}``
-
+}
+ 
+```
 ## HTML basic code
 
 ``<!DOCTYPE html>``
