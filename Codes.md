@@ -1,4 +1,4 @@
-##Particle Photon code
+## Particle Photon code
 ```
 int led = D0;
 int photoresistor = A0;
