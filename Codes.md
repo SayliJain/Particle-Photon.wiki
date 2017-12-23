@@ -177,7 +177,6 @@ document.getElementById("p1").style.background = "rgb(" +outputX+ ", "+outputX+ 
   </div>
 </body>
 
-</html>
 <script>
 
 document.getElementById('D1-on').addEventListener('click', function() {
@@ -245,6 +244,7 @@ document.getElementById("p1").style.background = "rgb(" +outputX+ ", "+outputX+ 
 });
 				
 });
+
 </script>
 </html>
 
